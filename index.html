@@ -4,6 +4,47 @@
 		<meta charset="UTF-8">
 		<title data-i18n="title">Heydar Amanov's page</title>
 		<link rel="stylesheet" type="text/css" href="/css/main.css">
+		<style>
+			.lang-nav {
+				float: right;
+				position: relative;
+			}
+			.lang-btn {
+				cursor: pointer;
+				background: none;
+				border: 1px solid currentColor;
+				padding: 2px 8px;
+				font: inherit;
+				color: inherit;
+			}
+			.lang-menu {
+				display: none;
+				position: absolute;
+				right: 0;
+				top: 100%;
+				margin-top: 4px;
+				min-width: 120px;
+				background: #fff;
+				border: 1px solid #ccc;
+				z-index: 100;
+			}
+			.lang-menu.open {
+				display: block;
+			}
+			.lang-option {
+				display: block;
+				width: 100%;
+				text-align: left;
+				background: none;
+				border: none;
+				padding: 6px 10px;
+				cursor: pointer;
+				font: inherit;
+			}
+			.lang-option:hover {
+				background: #f0f0f0;
+			}
+		</style>
 	</head>
 	<body>
 		<div>
@@ -12,8 +53,9 @@
 	        		<li><a href="/" data-i18n="nav_home">Home</a></li>
 	        		<li><a href="/papers" data-i18n="nav_papers">Papers</a></li>
 					<li><a href="/seminars" data-i18n="nav_seminars">Seminars</a></li>
-					<li style="float: right;">
-						<button id="lang-toggle" onclick="toggleLanguage()" style="cursor: pointer;">AZ</button>
+					<li class="lang-nav">
+						<button id="lang-btn" class="lang-btn" type="button" aria-expanded="false" aria-controls="lang-menu">EN ▾</button>
+						<div id="lang-menu" class="lang-menu" role="menu"></div>
 					</li>
 	    		</ul>
 			</nav>
@@ -28,11 +70,16 @@
 		<footer>
     		<ul>
         		<li><a href="mailto:hamanov@uni-muenster.de" data-i18n="email">My Email</a></li>
-        		<li><a href="https://github.com/hamanov-">github.com/-</a></li>
+        		<li><a href="https://github.com/hamanov">github.com/-</a></li>
 			</ul>
 		</footer>
 
 		<script>
+			const languages = {
+				en: { code: "EN", name: "English" },
+				az: { code: "AZ", name: "Azərbaycan" }
+			};
+
 			const translations = {
 				en: {
 					title: "Heydar Amanov's page",
@@ -56,26 +103,70 @@
 				}
 			};
 
-			let currentLang = localStorage.getItem('lang') || 'en';
+			const langBtn = document.getElementById('lang-btn');
+			const langMenu = document.getElementById('lang-menu');
+			let currentLang = translations[localStorage.getItem('lang')] ? localStorage.getItem('lang') : 'en';
+
+			function renderMenu() {
+				langMenu.innerHTML = '';
+				Object.keys(languages).forEach(code => {
+					if (code === currentLang) return; // Show only other languages in the dropdown
+					const option = document.createElement('button');
+					option.type = 'button';
+					option.className = 'lang-option';
+					option.setAttribute('role', 'menuitem');
+					option.textContent = `${languages[code].code} — ${languages[code].name}`;
+					option.addEventListener('click', () => {
+						setLanguage(code);
+						closeMenu();
+					});
+					langMenu.appendChild(option);
+				});
+			}
 
 			function applyLanguage(lang) {
 				document.documentElement.lang = lang;
 				document.querySelectorAll('[data-i18n]').forEach(el => {
 					const key = el.getAttribute('data-i18n');
-					if (translations[lang][key]) {
+					if (translations[lang] && translations[lang][key]) {
 						el.innerHTML = translations[lang][key];
 					}
 				});
-				document.getElementById('lang-toggle').textContent = lang === 'en' ? 'AZ' : 'EN';
+				langBtn.textContent = `${languages[lang].code} ▾`;
+				renderMenu();
 			}
 
-			function toggleLanguage() {
-				currentLang = currentLang === 'en' ? 'az' : 'en';
+			function setLanguage(lang) {
+				currentLang = lang;
 				localStorage.setItem('lang', currentLang);
 				applyLanguage(currentLang);
 			}
 
-			// Apply saved language immediately on page load
+			function openMenu() {
+				langMenu.classList.add('open');
+				langBtn.setAttribute('aria-expanded', 'true');
+			}
+
+			function closeMenu() {
+				langMenu.classList.remove('open');
+				langBtn.setAttribute('aria-expanded', 'false');
+			}
+
+			langBtn.addEventListener('click', (e) => {
+				e.stopPropagation();
+				const isOpen = langMenu.classList.contains('open');
+				if (isOpen) {
+					closeMenu();
+				} else {
+					openMenu();
+				}
+			});
+
+			document.addEventListener('click', () => closeMenu());
+			document.addEventListener('keydown', (e) => {
+				if (e.key === 'Escape') closeMenu();
+			});
+
 			applyLanguage(currentLang);
 		</script>
 	</body>
