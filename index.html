@@ -5,6 +5,66 @@
 		<title data-i18n="title">Heydar Amanov's page</title>
 		<link rel="stylesheet" type="text/css" href="/css/main.css">
 		<style>
+			body {
+				position: relative;
+				min-height: 100vh;
+			}
+
+			/* Subtle Mathematical Background Layer */
+			.math-bg {
+				position: fixed;
+				inset: 0;
+				z-index: -1;
+				pointer-events: none;
+				overflow: hidden;
+				color: #1f2937;
+				opacity: 0.09;
+			}
+			.math-bg svg {
+				width: 100%;
+				height: 100%;
+				display: block;
+			}
+			.math-bg text {
+				font-family: "Latin Modern Math", "STIX Two Math", "Cambria Math", "Times New Roman", Georgia, serif;
+				fill: currentColor;
+			}
+			.math-bg .label {
+				font-size: 13px;
+				font-style: italic;
+			}
+			.math-bg .eq {
+				font-size: 15px;
+			}
+			.math-bg .caption {
+				font-size: 11px;
+				letter-spacing: 0.04em;
+				opacity: 0.85;
+			}
+			.math-bg .edge {
+				stroke: currentColor;
+				stroke-width: 1.35;
+				fill: none;
+				stroke-linecap: round;
+				stroke-linejoin: round;
+			}
+			.math-bg .edge-hidden {
+				stroke: currentColor;
+				stroke-width: 1.1;
+				stroke-dasharray: 4 4;
+				fill: none;
+				opacity: 0.65;
+			}
+			.math-bg .arrow {
+				stroke: currentColor;
+				stroke-width: 1.25;
+				fill: none;
+			}
+			.math-bg .vertex {
+				fill: currentColor;
+			}
+
+			/* Language Switcher */
 			.lang-nav {
 				float: right;
 				position: relative;
@@ -44,6 +104,8 @@
 			.lang-option:hover {
 				background: #f0f0f0;
 			}
+
+			/* Smooth Translation Transition */
 			[data-i18n] {
 				transition: opacity 0.16s ease, transform 0.16s ease;
 			}
@@ -63,6 +125,175 @@
 		</style>
 	</head>
 	<body>
+		<!-- Background Mathematical Diagrams & Equations -->
+		<div class="math-bg" aria-hidden="true">
+			<svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+				<defs>
+					<marker id="arrowhead" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+						<polygon points="0 0.8, 6.5 3.5, 0 6.2" fill="currentColor" />
+					</marker>
+					<marker id="hook" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+						<path d="M 4 1.5 A 2.5 2.5 0 0 0 4 6.5" fill="none" stroke="currentColor" stroke-width="1.2" />
+					</marker>
+				</defs>
+
+				<!-- 1. Top-Left: Universal Property & Additivity of K-Theory for Stable ∞-Categories -->
+				<g transform="translate(65, 95)">
+					<text x="0" y="0" class="caption">ADDITIVITY &amp; UNIVERSAL INVARIANT (BLUMBERG–GEPNER–TABUADA)</text>
+
+					<!-- Exact sequence of stable ∞-categories -->
+					<text x="0" y="34" class="eq">𝒞′</text>
+					<line x1="25" y1="29" x2="72" y2="29" class="arrow" marker-end="url(#arrowhead)" />
+					<text x="43" y="22" class="label">i</text>
+
+					<text x="80" y="34" class="eq">𝒞</text>
+					<line x1="100" y1="29" x2="148" y2="29" class="arrow" marker-end="url(#arrowhead)" />
+					<text x="119" y="22" class="label">p</text>
+
+					<text x="156" y="34" class="eq">𝒞″</text>
+					<text x="186" y="34" class="eq">in  Cat<tspan dy="4" font-size="11">∞</tspan><tspan dy="-8" font-size="11">ex</tspan></text>
+
+					<!-- Split exact consequence -->
+					<text x="0" y="68" class="eq">K(𝒞)  ≃  K(𝒞′) ⊕ K(𝒞″)   in  Sp</text>
+
+					<!-- Universal functor diagram -->
+					<text x="0" y="114" class="eq">Cat<tspan dy="4" font-size="11">∞</tspan><tspan dy="-8" font-size="11">ex</tspan></text>
+					<line x1="48" y1="109" x2="132" y2="109" class="arrow" marker-end="url(#arrowhead)" />
+					<text x="72" y="101" class="label">𝒰<tspan dy="3" font-size="10">add</tspan></text>
+					<text x="140" y="114" class="eq">Mot<tspan dy="4" font-size="11">add</tspan></text>
+
+					<line x1="24" y1="126" x2="82" y2="174" class="arrow" marker-end="url(#arrowhead)" />
+					<text x="32" y="160" class="label">E</text>
+
+					<line x1="152" y1="126" x2="104" y2="174" class="arrow" stroke-dasharray="4 3" marker-end="url(#arrowhead)" />
+					<text x="136" y="158" class="label">∃! Ẽ</text>
+
+					<text x="86" y="190" class="eq">ℰ</text>
+					<text x="0" y="222" class="eq">K(𝒞)  ≃  Map<tspan dy="4" font-size="10">Mot</tspan>(𝒰<tspan dy="3" font-size="10">add</tspan>(Sp<tspan dy="-6" font-size="10">ω</tspan>), 𝒰<tspan dy="3" font-size="10">add</tspan>(𝒞))</text>
+				</g>
+
+				<!-- 2. Right Side: Stasheff Associahedron K_5 (3D Polytope: 14 vertices, 21 edges, 9 faces) -->
+				<g transform="translate(960, 120)">
+					<text x="65" y="-12" class="caption">STASHEFF ASSOCIAHEDRON  K₅  (14 VERTICES, 21 EDGES)</text>
+
+					<!-- Back / Hidden edges -->
+					<!-- Back-left pentagon & hidden connections -->
+					<line x1="155" y1="95" x2="95" y2="165" class="edge-hidden" />
+					<line x1="95" y1="165" x2="115" y2="255" class="edge-hidden" />
+					<line x1="115" y1="255" x2="195" y2="285" class="edge-hidden" />
+					<line x1="155" y1="95" x2="215" y2="55" class="edge-hidden" />
+					<line x1="155" y1="95" x2="245" y2="125" class="edge-hidden" />
+					<line x1="245" y1="125" x2="275" y2="210" class="edge-hidden" />
+					<line x1="245" y1="125" x2="315" y2="95" class="edge-hidden" />
+					<line x1="195" y1="285" x2="275" y2="210" class="edge-hidden" />
+					<line x1="195" y1="285" x2="215" y2="355" class="edge-hidden" />
+
+					<!-- Visible front & outer edges -->
+					<!-- Top cap -->
+					<polygon points="215,55 315,95 340,165 260,185 180,145" class="edge" />
+					<!-- Left-front face -->
+					<polyline points="180,145 95,165" class="edge" />
+					<polyline points="180,145 165,235 115,255" class="edge" />
+					<!-- Center-front pentagon -->
+					<polyline points="260,185 245,275 165,235" class="edge" />
+					<!-- Bottom-front face -->
+					<polyline points="165,235 135,315 215,355 295,335 245,275" class="edge" />
+					<line x1="115" y1="255" x2="135" y2="315" class="edge" />
+					<!-- Right-front faces -->
+					<polyline points="340,165 375,245 295,335" class="edge" />
+					<line x1="275" y1="210" x2="375" y2="245" class="edge" />
+
+					<!-- 14 Vertices -->
+					<circle cx="215" cy="55" r="3" class="vertex" />
+					<circle cx="315" cy="95" r="3" class="vertex" />
+					<circle cx="340" cy="165" r="3" class="vertex" />
+					<circle cx="260" cy="185" r="3" class="vertex" />
+					<circle cx="180" cy="145" r="3" class="vertex" />
+					<circle cx="155" cy="95" r="2.5" class="vertex" opacity="0.6" />
+					<circle cx="95" cy="165" r="3" class="vertex" />
+					<circle cx="115" cy="255" r="3" class="vertex" />
+					<circle cx="165" cy="235" r="3" class="vertex" />
+					<circle cx="245" cy="275" r="3" class="vertex" />
+					<circle cx="135" cy="315" r="3" class="vertex" />
+					<circle cx="215" cy="355" r="3" class="vertex" />
+					<circle cx="295" cy="335" r="3" class="vertex" />
+					<circle cx="375" cy="245" r="3" class="vertex" />
+
+					<!-- Sample parenthesization labels -->
+					<text x="172" y="42" class="label">(((ab)c)d)e</text>
+					<text x="322" y="92" class="label">((ab)(cd))e</text>
+					<text x="348" y="168" class="label">(ab)((cd)e)</text>
+					<text x="383" y="250" class="label">a(b((cd)e))</text>
+					<text x="303" y="346" class="label">a((bc)(de))</text>
+					<text x="180" y="376" class="label">a(((bc)d)e)</text>
+					<text x="52" y="324" class="label">((a(bc))d)e</text>
+					<text x="20" y="166" class="label">((ab)c)(de)</text>
+				</g>
+
+				<!-- 3. Bottom-Left: Waldhausen S_• Construction & Group Completion -->
+				<g transform="translate(75, 590)">
+					<text x="0" y="0" class="caption">WALDHAUSEN S<tspan dy="3" font-size="9">•</tspan><tspan dy="-3">-CONSTRUCTION &amp; K-THEORY SPECTRUM</tspan></text>
+
+					<text x="0" y="36" class="eq">K(𝒞)  :=  Ω | S<tspan dy="4" font-size="11">•</tspan><tspan dy="-4">(𝒞)</tspan><tspan dy="-6" font-size="10">≃</tspan><tspan dy="6"> |</tspan></text>
+					<text x="0" y="68" class="eq">K(R)  :=  Ω<tspan dy="-6" font-size="11">∞</tspan><tspan dy="6"> K(Perf(R))</tspan></text>
+
+					<!-- Fiber / Cofiber square in a stable ∞-category -->
+					<g transform="translate(10, 102)">
+						<text x="0" y="14" class="eq">X</text>
+						<line x1="20" y1="9" x2="78" y2="9" class="arrow" marker-end="url(#arrowhead)" />
+						<text x="44" y="3" class="label">f</text>
+						<text x="86" y="14" class="eq">Y</text>
+
+						<line x1="6" y1="22" x2="6" y2="66" class="arrow" marker-end="url(#arrowhead)" />
+						<line x1="91" y1="22" x2="91" y2="66" class="arrow" marker-end="url(#arrowhead)" />
+
+						<!-- Pullback/Pushout corner symbol -->
+						<polyline points="16,32 26,32 26,22" fill="none" stroke="currentColor" stroke-width="1" />
+						<polyline points="72,62 72,52 82,52" fill="none" stroke="currentColor" stroke-width="1" />
+
+						<text x="1" y="84" class="eq">0</text>
+						<line x1="20" y1="79" x2="78" y2="79" class="arrow" marker-end="url(#arrowhead)" />
+						<text x="84" y="84" class="eq">cofib(f)</text>
+
+						<text x="155" y="48" class="eq">⇒   [Y] = [X] + [cofib(f)]  ∈  K<tspan dy="4" font-size="11">0</tspan><tspan dy="-4">(𝒞)</tspan></text>
+					</g>
+				</g>
+
+				<!-- 4. Bottom-Right: Bott Periodicity / Hermitian & Topological K-Theory / Quillen Q-Construction -->
+				<g transform="translate(880, 620)">
+					<text x="0" y="0" class="caption">LOCALIZATION &amp; TRACE METHODS</text>
+
+					<!-- Localization fiber sequence -->
+					<text x="0" y="36" class="eq">K(𝒞<tspan dy="4" font-size="11">0</tspan><tspan dy="-4">)</tspan></text>
+					<line x1="52" y1="31" x2="106" y2="31" class="arrow" marker-end="url(#arrowhead)" />
+					<text x="115" y="36" class="eq">K(𝒞)</text>
+					<line x1="158" y1="31" x2="212" y2="31" class="arrow" marker-end="url(#arrowhead)" />
+					<text x="220" y="36" class="eq">K(𝒞 / 𝒞<tspan dy="4" font-size="11">0</tspan><tspan dy="-4">)</tspan></text>
+
+					<!-- Cyclotomic trace square (Dundas-Goodwillie-McCarthy) -->
+					<g transform="translate(10, 74)">
+						<text x="0" y="14" class="eq">K(A)</text>
+						<line x1="45" y1="9" x2="115" y2="9" class="arrow" marker-end="url(#arrowhead)" />
+						<text x="72" y="2" class="label">tr</text>
+						<text x="125" y="14" class="eq">TC(A)</text>
+
+						<line x1="18" y1="22" x2="18" y2="66" class="arrow" marker-end="url(#arrowhead)" />
+						<line x1="142" y1="22" x2="142" y2="66" class="arrow" marker-end="url(#arrowhead)" />
+
+						<polyline points="28,32 38,32 38,22" fill="none" stroke="currentColor" stroke-width="1" />
+
+						<text x="0" y="84" class="eq">K(B)</text>
+						<line x1="45" y1="79" x2="115" y2="79" class="arrow" marker-end="url(#arrowhead)" />
+						<text x="72" y="72" class="label">tr</text>
+						<text x="125" y="84" class="eq">TC(B)</text>
+
+						<text x="185" y="48" class="caption">(A → B  nilpotent)</text>
+					</g>
+				</g>
+			</svg>
+		</div>
+
+		<!-- Navigation -->
 		<div>
 			<nav>
 	    		<ul>
@@ -76,6 +307,8 @@
 	    		</ul>
 			</nav>
 		</div>
+
+		<!-- Main Content -->
 		<div class="container">
     		<div class="blurb">
         		<h1 data-i18n="greeting">Hi there, I'm Heydar Amanov!</h1>
@@ -83,6 +316,7 @@
 				<p data-i18n="bio_2">I'll be using this website to post notes and (hopefully) papers. You can contact me at "hamanov at uni dash muenster dot de", or by clicking "My Email" below. I do not have much to show right now, so it may look a little empty for the time being.</p>
     		</div><!-- /.blurb -->
 		</div><!-- /.container -->
+
 		<footer>
     		<ul>
         		<li><a href="mailto:hamanov@uni-muenster.de" data-i18n="email">My Email</a></li>
@@ -168,7 +402,6 @@
 
 				transitionTimer = setTimeout(() => {
 					swapText(lang);
-					// Double rAF ensures the browser paints the new text at opacity 0 before fading in
 					requestAnimationFrame(() => {
 						requestAnimationFrame(() => {
 							targets.forEach(el => el.classList.remove('lang-fading'));
@@ -209,7 +442,6 @@
 				if (e.key === 'Escape') closeMenu();
 			});
 
-			// Instant on initial load so visitors don't see a flash on first paint
 			applyLanguage(currentLang, false);
 		</script>
 	</body>
