@@ -1,32 +1,82 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 	<head>
-		<title>Heydar Amanov's page</title>
+		<meta charset="UTF-8">
+		<title data-i18n="title">Heydar Amanov's page</title>
 		<link rel="stylesheet" type="text/css" href="/css/main.css">
 	</head>
 	<body>
 		<div>
 			<nav>
 	    		<ul>
-	        		<li><a href="/">Home</a></li>
-	        		<li><a href="/papers">Papers</a></li>
-					<li><a href="/seminars">Seminars</a></li>
+	        		<li><a href="/" data-i18n="nav_home">Home</a></li>
+	        		<li><a href="/papers" data-i18n="nav_papers">Papers</a></li>
+					<li><a href="/seminars" data-i18n="nav_seminars">Seminars</a></li>
+					<li style="float: right;">
+						<button id="lang-toggle" onclick="toggleLanguage()" style="cursor: pointer;">AZ</button>
+					</li>
 	    		</ul>
 			</nav>
 		</div>
 		<div class="container">
     		<div class="blurb">
-        		<h1>Hi there, I'm Heydar Amanov!</h1>
-				<p>I'm a Master's student in <em>Universtät Münster</em> in the mathematics department. I'm mainly interested in higher category theory and algebraic K-theory.</p>
-				<p>I'll be using this website to post notes and (hopefully) papers. You can contact me at "hamanov at uni dash muenster dot de", or by clicking "My Email" below.
-				I do not have much to show right now, so it may look a little empty for the time being.</p>
+        		<h1 data-i18n="greeting">Hi there, I'm Heydar Amanov!</h1>
+				<p data-i18n="bio_1">I'm a Master's student in <em>Universität Münster</em> in the mathematics department. I'm mainly interested in higher category theory and algebraic K-theory.</p>
+				<p data-i18n="bio_2">I'll be using this website to post notes and (hopefully) papers. You can contact me at "hamanov at uni dash muenster dot de", or by clicking "My Email" below. I do not have much to show right now, so it may look a little empty for the time being.</p>
     		</div><!-- /.blurb -->
 		</div><!-- /.container -->
 		<footer>
     		<ul>
-        		<li><a href="mailto:hamanov@uni-muenster.de">My Email</a></li>
-        		<li><a href="https://github.com/hamanov">github.com/hamanov</a></li>
+        		<li><a href="mailto:hamanov@uni-muenster.de" data-i18n="email">My Email</a></li>
+        		<li><a href="https://github.com/hamanov-">github.com/-</a></li>
 			</ul>
 		</footer>
+
+		<script>
+			const translations = {
+				en: {
+					title: "Heydar Amanov's page",
+					nav_home: "Home",
+					nav_papers: "Papers",
+					nav_seminars: "Seminars",
+					greeting: "Hi there, I'm Heydar Amanov!",
+					bio_1: "I'm a Master's student in <em>Universität Münster</em> in the mathematics department. I'm mainly interested in higher category theory and algebraic K-theory.",
+					bio_2: 'I\'ll be using this website to post notes and (hopefully) papers. You can contact me at "hamanov at uni dash muenster dot de", or by clicking "My Email" below. I do not have much to show right now, so it may look a little empty for the time being.',
+					email: "My Email"
+				},
+				az: {
+					title: "Heydər Amanovun səhifəsi",
+					nav_home: "Ana səhifə",
+					nav_papers: "Məqalələr",
+					nav_seminars: "Seminarlar",
+					greeting: "Salam, mən Heydər Amanov!",
+					bio_1: "Mən <em>Münster Universitetinin</em> (Universität Münster) riyaziyyat fakültəsində magistr tələbəsiyəm. Əsas maraq sahələrim ali kateqoriyalar nəzəriyyəsi və cəbri K-nəzəriyyədir.",
+					bio_2: 'Bu veb-saytdan qeydlərimi və (ümid edirəm ki) elmi məqalələrimi paylaşmaq üçün istifadə edəcəyəm. Mənimlə "hamanov at uni dash muenster dot de" ünvanı vasitəsilə və ya aşağıdakı "E-poçtum" keçidinə klikləməklə əlaqə saxlaya bilərsiniz. Hələlik paylaşılacaq çox materialım yoxdur, ona görə də səhifə bir müddət bir az boş görünə bilər.',
+					email: "E-poçtum"
+				}
+			};
+
+			let currentLang = localStorage.getItem('lang') || 'en';
+
+			function applyLanguage(lang) {
+				document.documentElement.lang = lang;
+				document.querySelectorAll('[data-i18n]').forEach(el => {
+					const key = el.getAttribute('data-i18n');
+					if (translations[lang][key]) {
+						el.innerHTML = translations[lang][key];
+					}
+				});
+				document.getElementById('lang-toggle').textContent = lang === 'en' ? 'AZ' : 'EN';
+			}
+
+			function toggleLanguage() {
+				currentLang = currentLang === 'en' ? 'az' : 'en';
+				localStorage.setItem('lang', currentLang);
+				applyLanguage(currentLang);
+			}
+
+			// Apply saved language immediately on page load
+			applyLanguage(currentLang);
+		</script>
 	</body>
 </html>
