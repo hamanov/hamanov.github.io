@@ -23,7 +23,7 @@
 				right: 0;
 				top: 100%;
 				margin-top: 4px;
-				min-width: 120px;
+				min-width: 130px;
 				background: #fff;
 				border: 1px solid #ccc;
 				z-index: 100;
@@ -43,6 +43,22 @@
 			}
 			.lang-option:hover {
 				background: #f0f0f0;
+			}
+			[data-i18n] {
+				transition: opacity 0.16s ease, transform 0.16s ease;
+			}
+			[data-i18n].lang-fading {
+				opacity: 0;
+				transform: translateY(3px);
+			}
+			@media (prefers-reduced-motion: reduce) {
+				[data-i18n] {
+					transition: none;
+				}
+				[data-i18n].lang-fading {
+					opacity: 1;
+					transform: none;
+				}
 			}
 		</style>
 	</head>
@@ -70,7 +86,7 @@
 		<footer>
     		<ul>
         		<li><a href="mailto:hamanov@uni-muenster.de" data-i18n="email">My Email</a></li>
-        		<li><a href="https://github.com/hamanov">github.com/-</a></li>
+        		<li><a href="https://github.com/hamanov">github.com/hamanov</a></li>
 			</ul>
 		</footer>
 
@@ -105,12 +121,26 @@
 
 			const langBtn = document.getElementById('lang-btn');
 			const langMenu = document.getElementById('lang-menu');
+			const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 			let currentLang = translations[localStorage.getItem('lang')] ? localStorage.getItem('lang') : 'en';
+			let transitionTimer = null;
+
+			function swapText(lang) {
+				document.documentElement.lang = lang;
+				document.querySelectorAll('[data-i18n]').forEach(el => {
+					const key = el.getAttribute('data-i18n');
+					if (translations[lang] && translations[lang][key]) {
+						el.innerHTML = translations[lang][key];
+					}
+				});
+				langBtn.textContent = `${languages[lang].code} ▾`;
+				renderMenu();
+			}
 
 			function renderMenu() {
 				langMenu.innerHTML = '';
 				Object.keys(languages).forEach(code => {
-					if (code === currentLang) return; // Show only other languages in the dropdown
+					if (code === currentLang) return;
 					const option = document.createElement('button');
 					option.type = 'button';
 					option.className = 'lang-option';
@@ -124,22 +154,34 @@
 				});
 			}
 
-			function applyLanguage(lang) {
-				document.documentElement.lang = lang;
-				document.querySelectorAll('[data-i18n]').forEach(el => {
-					const key = el.getAttribute('data-i18n');
-					if (translations[lang] && translations[lang][key]) {
-						el.innerHTML = translations[lang][key];
-					}
-				});
-				langBtn.textContent = `${languages[lang].code} ▾`;
-				renderMenu();
+			function applyLanguage(lang, animate = false) {
+				clearTimeout(transitionTimer);
+				const targets = Array.from(document.querySelectorAll('[data-i18n]'));
+
+				if (!animate || prefersReducedMotion.matches || targets.length === 0) {
+					targets.forEach(el => el.classList.remove('lang-fading'));
+					swapText(lang);
+					return;
+				}
+
+				targets.forEach(el => el.classList.add('lang-fading'));
+
+				transitionTimer = setTimeout(() => {
+					swapText(lang);
+					// Double rAF ensures the browser paints the new text at opacity 0 before fading in
+					requestAnimationFrame(() => {
+						requestAnimationFrame(() => {
+							targets.forEach(el => el.classList.remove('lang-fading'));
+						});
+					});
+				}, 160);
 			}
 
 			function setLanguage(lang) {
+				if (lang === currentLang) return;
 				currentLang = lang;
 				localStorage.setItem('lang', currentLang);
-				applyLanguage(currentLang);
+				applyLanguage(currentLang, true);
 			}
 
 			function openMenu() {
@@ -167,7 +209,8 @@
 				if (e.key === 'Escape') closeMenu();
 			});
 
-			applyLanguage(currentLang);
+			// Instant on initial load so visitors don't see a flash on first paint
+			applyLanguage(currentLang, false);
 		</script>
 	</body>
 </html>
